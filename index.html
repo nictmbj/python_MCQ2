@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NICT Baripada — NIELIT O Level Python 100 MCQ Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <span>NICT Baripada · NIELIT O Level</span>
+    </div>
+    <div class="topbar-right" id="timerBadge" style="display:none;">
+      <span class="pill-badge" id="timerText">60:00</span>
+    </div>
+  </header>
+
+  <section id="startScreen" class="hero-section">
+    <div class="pill-badge">#1 · NIELIT O LEVEL (M3-R5 PYTHON) · NICT BARIPADA</div>
+    <h1>Master <span class="accent">List, Tuple, Dict, Set &amp; File</span><br />in 100 Questions.</h1>
+    <p class="subtitle">Enter your details to begin the official NICT Baripada Python practice assessment. Your final score summary will be sent to WhatsApp.</p>
+
+    <div class="start-card">
+      <div class="form-group">
+        <label for="studentName">Student Full Name</label>
+        <input type="text" id="studentName" placeholder="e.g. Rahul Mohanty" required />
+      </div>
+      <div class="form-group">
+        <label for="studentMobile">Student Mobile Number</label>
+        <input type="tel" id="studentMobile" placeholder="e.g. 9876543210" maxlength="10" required />
+      </div>
+      <button type="button" id="startBtn" class="btn-primary">Start 100 MCQ Test →</button>
+    </div>
+  </section>
+
+  <main id="quizScreen" class="quiz-layout" style="display:none;">
+    <div class="quiz-main">
+      <div class="quiz-header">
+        <span class="pill-badge" id="qCategory">List</span>
+        <span class="q-counter" id="qCounter">Question 1 of 100</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-card">
+        <h2 id="qText" class="q-text"></h2>
+        <div id="optionsList" class="options-list"></div>
+      </div>
+
+      <div class="quiz-nav">
+        <button type="button" id="prevBtn" class="btn-secondary">← Previous</button>
+        <button type="button" id="nextBtn" class="btn-primary">Next →</button>
+        <button type="button" id="submitBtn" class="btn-dark">Submit Test</button>
+      </div>
+    </div>
+
+    <aside class="quiz-sidebar">
+      <div class="sidebar-card">
+        <h3>Question Navigator</h3>
+        <p class="nav-legend">
+          <span class="dot answered"></span> Answered
+          <span class="dot current"></span> Current
+        </p>
+        <div id="navGrid" class="nav-grid"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section id="resultScreen" class="result-section" style="display:none;">
+    <div class="pill-badge">TEST COMPLETED · NICT BARIPADA</div>
+    <h1>Your <span class="accent">Performance Summary</span></h1>
+
+    <div class="result-dashboard">
+      <div class="result-top">
+        <div>
+          <div class="res-label">STUDENT</div>
+          <div class="res-value" id="resStudent">-</div>
+        </div>
+        <div>
+          <div class="res-label">MOBILE NO</div>
+          <div class="res-value" id="resMobile">-</div>
+        </div>
+        <div>
+          <div class="res-label">SCORE</div>
+          <div class="res-value gold" id="resScore">0 / 100</div>
+        </div>
+        <div>
+          <div class="res-label">PERCENTAGE</div>
+          <div class="res-value" id="resPercent">0%</div>
+        </div>
+      </div>
+
+      <div class="result-stats">
+        <div class="stat-box"><span>Attempted</span><strong id="resAttempted">0</strong></div>
+        <div class="stat-box"><span>Correct</span><strong id="resCorrect" style="color:#4ade80;">0</strong></div>
+        <div class="stat-box"><span>Wrong</span><strong id="resWrong" style="color:#f87171;">0</strong></div>
+      </div>
+
+      <div class="result-actions">
+        <a id="whatsappBtn" href="#" target="_blank" rel="noopener" class="btn-whatsapp">
+          Send Summary to WhatsApp (7978758965)
+        </a>
+        <button type="button" id="retakeBtn" class="btn-secondary">Retake Test</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
